@@ -1,6 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToOne, OneToMany } from "typeorm"
 import { Profile } from "./Profile"
 import { Order } from "./Order"
+import { CCCD } from "./CCCD"
 
 @Entity()
 export class User {
@@ -34,5 +35,8 @@ export class User {
         onDelete: "CASCADE"
     })
     orders: Order[]
+
+    @OneToOne(() => CCCD, (cccd) => cccd.user)
+    cccd: CCCD
 
 }

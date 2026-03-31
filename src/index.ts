@@ -6,20 +6,33 @@ AppDataSource.initialize().then(async () => {
 
     console.log("Inserting a new user into the database...")
     const user = new User()
-    user.id = 16
+    user.id = 28
     user.firstName = "Huy 1235"
     user.lastName = "Kieu"
-    user.email = "huy@gmail.com"
+    user.email = "huy123@gmail.com"
     user.age = 23
     await AppDataSource.manager.save(user)
     console.log("Saved a new user with id: " + user.id)
+
 
     // TODO: CCCD
     const cccd = new CCCD()
     cccd.cccd_no = "XX123456789"
     cccd.user = user
-
     await AppDataSource.manager.save(cccd)
+    // Xóa CCCD cũ của user 16 nếu tồn tại
+    // await AppDataSource.manager.delete(CCCD, { user: { id: 16 } })
+
+    const cccds = await AppDataSource.manager.getRepository(CCCD)
+    .createQueryBuilder("cd")
+    .leftJoinAndSelect("cd.user", "us")
+    .getMany()
+      
+    console.log('cccds ne::', cccds)
+
+
+    // await AppDataSource.manager.delete(CCCD, 1)
+    // await AppDataSource.manager.delete(User, 28)
 
     // console.log("Loading users from the database...")
     // const users = await AppDataSource.manager.find(User)

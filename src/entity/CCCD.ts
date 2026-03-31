@@ -17,7 +17,8 @@ export class CCCD {
 
     @JoinColumn() 
     @OneToOne(() => User,{
-        onDelete: "RESTRICT",
+        cascade: true,
+        onDelete: "CASCADE",
         onUpdate: "CASCADE"
     })
     user: User
