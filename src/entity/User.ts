@@ -2,6 +2,7 @@ import { Entity, PrimaryGeneratedColumn, Column, OneToOne, OneToMany } from "typ
 import { Profile } from "./Profile"
 import { Order } from "./Order"
 import { CCCD } from "./CCCD"
+import { Feed } from "./feed"
 
 @Entity()
 export class User {
@@ -39,4 +40,8 @@ export class User {
     @OneToOne(() => CCCD, (cccd) => cccd.user)
     cccd: CCCD
 
+    @OneToMany(() => Feed, (feed) => feed.user, {
+        cascade: true
+    })
+    feeds: Feed[]
 }
