@@ -13,7 +13,7 @@ export class CCCD {
         comment: "number of cccd",
         length: 14
     })
-    cccd_no: String
+    cccd_no: string
 
     @JoinColumn() 
     @OneToOne(() => User,{

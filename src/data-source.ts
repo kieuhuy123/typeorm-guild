@@ -8,7 +8,9 @@ import { Order } from "./entity/Order"
 import { OrderItem } from "./entity/OrderItem"
 import { Test } from "./entity/test"
 import { CCCD } from "./entity/CCCD"
-import { Feed } from "./entity/feed"
+import { Feed } from "./entity/Feed"
+import { Post } from "./entity/Post"
+import { Tag } from "./entity/Tag"
 
 export const AppDataSource = new DataSource({
     type: "mysql",
@@ -19,7 +21,7 @@ export const AppDataSource = new DataSource({
     database: "typeorm-guide",
     synchronize: true,
     logging: true,
-    entities: [User, Profile, Category, Product, Order, OrderItem, Test, CCCD, Feed],
+    entities: [User, Profile, Category, Product, Order, OrderItem, Test, CCCD, Feed, Post, Tag],
     migrations: [],
     subscribers: [],
 })

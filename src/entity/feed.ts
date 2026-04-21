@@ -12,7 +12,7 @@ export class Feed {
     })
     feed_name: string
 
-    @ManyToOne(() => User, {
+    @ManyToOne(() => User, user => user.feeds, {
         onDelete: "CASCADE"
     })
     user: User

@@ -1,51 +1,91 @@
+import { EntityManager } from "typeorm"
 import { AppDataSource } from "./data-source"
-import { CCCD } from "./entity/CCCD"
-import { Feed } from "./entity/feed"
+
+import { Post } from "./entity/Post"
+import { Tag } from "./entity/Tag"
 import { User } from "./entity/User"
 
 AppDataSource.initialize().then(async () => {
-    // ONE TO MANY
-    // Feed
-    // const f1 = new Feed()
-    // f1.feed_name = "Feed 01..."
+      const entityManager = AppDataSource.manager
 
-    // const f2 = new Feed()
-    // f2.feed_name = "Feed 02..."
+    // TODO: MANY TO MANY
 
+    //  const p1 = new Post()
+    //  p1.title = "Post 1"
 
+    //  const p2 = new Post()
+    //  p2.title = "Post 2"
 
-    // const f3 = new Feed()
-    // f3.feed_name = "Feed 03..."
+    //  const p3 = new Post()
+    //  p3.title = "Post 3"
 
+    // //  new Tag
+    // const t1 = new Tag()
+    // t1.name = "java"
 
-    // const user = new User()
-    // user.id = 29
-    // user.firstName = "hdz"
-    // user.lastName = "123"
-    // user.email = "huy1234@gmail.com"
-    // user.age = 23
-    // user.feeds = [f1,f2,f3]
-    
-    // await AppDataSource.manager.save(user)
+    // const t2 = new Tag()
+    // t2.name = "Typescript"
+
+    // p1.tags = [t1,t2]
+    // p2.tags = [t1]
+    // p3.tags = [t2]
+
+    // save
+
+  
+    // await entityManager.save([t1, t2])
+    // await entityManager.save([p1, p2, p3])
 
     // TODO: Find
-
-    // const users = await AppDataSource.manager.find(User, {
-    //     relations : {
-    //         feeds: true
+    // const posts = await AppDataSource.manager.find(Post, {
+    //     relations: {
+    //         tags: true
     //     }
     // })
 
-    // const users = await AppDataSource.manager.getRepository(User)
-    // .createQueryBuilder("user")
-    // .leftJoinAndSelect("user.feeds", "f")
+
+    // const posts = await entityManager.getRepository(Post)
+    // .createQueryBuilder("p")
+    // .leftJoinAndSelect("p.tags", "t")
     // .getMany()
 
-    // console.log('users ne::', users)
-    // console.log('Feed ne::', users.map(u => u.feeds))
 
-    // TODO: delete
+    // console.log('posts ne', posts.map(post => ({
+    //     id: post.id,
+    //     title: post.title,
+    //     tags: post.tags.map(tag => tag.name)
+    // })))
 
-    await AppDataSource.manager.delete(User, 29)
+    // TODO: update
+
+    // const postToUpdate = await entityManager.findOne(Post, {
+    //     where: {
+    //         id: 4
+    //     },
+    //     relations: {
+    //         tags: true
+    //     }
+    // })
+
+
+    // if(postToUpdate) {
+    //     postToUpdate.title = "Post 1 - updated"
+    //     postToUpdate.tags = postToUpdate.tags.filter(tag => tag.name.includes("Typescript"))
+    //     await entityManager.save(postToUpdate)
+    // }
+
+
+    // console.log('postToUpdate ne::', postToUpdate)
+
+    // TODO: Delete
+    // await entityManager.delete(Post,4)
+
+    const tags = await entityManager.find(Tag, {
+      relations: {
+        posts: true
+      }
+    })
+
+    console.log('tags ne::', tags)
 
 }).catch(error => console.log(error))

@@ -4,14 +4,14 @@
    "description": "Awesome project developed with TypeORM.",
    "type": "commonjs",
    "devDependencies": {
-      "ts-node": "10.9.1",
       "@types/node": "^16.11.10",
-      "typescript": "4.5.2"
+      "ts-node": "10.9.1",
+      "typescript": "^5.9.3"
    },
    "dependencies": {
-      "typeorm": "0.3.20",
+      "mysql": "^2.14.1",
       "reflect-metadata": "^0.1.13",
-      "mysql": "^2.14.1"
+      "typeorm": "0.3.20"
    },
    "scripts": {
       "start": "ts-node src/index.ts",
@@ -19,6 +19,7 @@
       "check": "ts-node src/check-data.ts",
       "test": "ts-node src/test-examples.ts",
       "queries": "ts-node src/queries.ts",
-      "typeorm": "typeorm-ts-node-commonjs"
+      "typeorm": "typeorm-ts-node-commonjs",
+      "build": "tsc"
    }
 }

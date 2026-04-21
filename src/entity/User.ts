@@ -2,7 +2,7 @@ import { Entity, PrimaryGeneratedColumn, Column, OneToOne, OneToMany } from "typ
 import { Profile } from "./Profile"
 import { Order } from "./Order"
 import { CCCD } from "./CCCD"
-import { Feed } from "./feed"
+import { Feed } from "./Feed"
 
 @Entity()
 export class User {
