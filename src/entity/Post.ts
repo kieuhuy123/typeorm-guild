@@ -9,11 +9,12 @@ export class Post {
     @Column()
     title: string
 
-    @JoinTable({
-        name: "post_tags_001",
-    })
+    
     @ManyToMany(() => Tag, (tag) => tag.posts, {
         cascade: true
+    })
+    @JoinTable({
+        name: "post_tags_001",
     })
     tags: Tag[]
 

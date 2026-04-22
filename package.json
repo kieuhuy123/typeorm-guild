@@ -20,6 +20,8 @@
       "test": "ts-node src/test-examples.ts",
       "queries": "ts-node src/queries.ts",
       "typeorm": "typeorm-ts-node-commonjs",
-      "build": "tsc"
+      "build": "tsc",
+      "migration:run": "npm run typeorm migration:run -- -d src/data-source",
+      "migration:revert": "npm run typeorm migration:revert -- -d src/data-source"
    }
 }

@@ -19,9 +19,9 @@ export const AppDataSource = new DataSource({
     username: "root",
     password: "lmsPass123",
     database: "typeorm-guide",
-    synchronize: true,
+    synchronize: false ,
     logging: true,
     entities: [User, Profile, Category, Product, Order, OrderItem, Test, CCCD, Feed, Post, Tag],
-    migrations: [],
+    migrations: ["./src/migration/**.ts"],
     subscribers: [],
 })

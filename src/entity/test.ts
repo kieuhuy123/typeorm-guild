@@ -23,8 +23,12 @@ export class Test {
   })
   x2: string;
 
-  @Column({
-    type: "double",
-  })
-  x3: number;
+  @Column()
+  y: string
+
+  
+  // @Column({
+  //   type: "double",
+  // })
+  // x3: number;
 }
